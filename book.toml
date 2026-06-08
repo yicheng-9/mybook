@@ -1,0 +1,11 @@
+[book]
+authors = ["程义"]
+description = ""
+language = "zh"
+src = "."
+title = "我的实验书"
+
+[output.html]
+git-repository-icon = "fa-github"
+git-repository-url = "https://github.com/yicheng-9/mybook"
+edit-url-template = "https://github.com/yicheng-9/mybook/edit/gh-pages/{path}"
