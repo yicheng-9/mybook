@@ -150,11 +150,31 @@
                     <main>
                         
 
-                        <h1>Chapter 1</h1>
-<p><a href="https://github.com/wa-lang/wabook">Github Repo</a>: <code>[Github Repo](https://github.com/wa-lang/wabook)</code></p>
-<p>Image: <code>![](../images/video-001.png)</code>:</p>
-<p><img src="../images/video-001.png" alt=""></p>
-<p>OK!</p>
+                        <h1>Go 协程入门示例：Hello World</h1>
+<p>Go 语言的协程（goroutine）是一种轻量级的并发执行单元。本示例演示如何启动一个协程打印 “Hello, World”，并使用 <code>sync.WaitGroup</code> 确保主协程等待子协程执行完毕。</p>
+<h2>示例代码</h2>
+<pre><code class="language-go">package main
+
+import (
+    &quot;fmt&quot;
+    &quot;sync&quot;
+)
+
+// printHello 在协程中执行的函数
+func printHello(wg *sync.WaitGroup) {
+    defer wg.Done() // 通知 WaitGroup 当前协程已完成
+    fmt.Println(&quot;Hello, World from goroutine!&quot;)
+}
+
+func main() {
+    var wg sync.WaitGroup
+
+    wg.Add(1)               // 增加需要等待的协程计数
+    go printHello(&amp;wg)      // 启动协程
+
+    wg.Wait()               // 阻塞直到所有协程完成
+    fmt.Println(&quot;Main goroutine finished.&quot;)
+}</code></pre>
 
 
                         
